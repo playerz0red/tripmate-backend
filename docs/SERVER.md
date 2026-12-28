@@ -46,7 +46,7 @@ supabase stop
 
 - **Адрес.** Для симулятора — `http://127.0.0.1:54321`, для iPhone — IP твоего Mac: `http://192.168.x.x:54321`.
 - **http.** Локальный сервер работает без https, поэтому в Info.plist нужно разрешение: `NSAppTransportSecurity` → `NSAllowsLocalNetworking = YES`.
-- **Фото и карта.** На локальном сервере их нет, запросы вернут ошибку. Скачать их можно так же, как для [своего сервера](#выложить-свой-сервер).
+- **Фото и карта.** На локальном сервере их нет, запросы вернут ошибку. Если нужны, выполни шаги 5 и 6 из раздела [«Выложить свой сервер»](#выложить-свой-сервер), только в командах замени `--remote` на `--local`.
 
 ## Проверка
 
@@ -72,7 +72,7 @@ CHECK_EMAIL=1 EMAIL=твоя_почта URL=https://PROJECT_REF.supabase.co KEY=
 
 ## Выложить свой сервер
 
-Карта не нужна, бесплатно можно держать два проекта. `PROJECT_REF` — 20 букв из адреса проекта.
+Банковская карта не нужна, бесплатно можно держать два проекта. `PROJECT_REF` — 20 букв из адреса проекта.
 
 1. На [supabase.com](https://supabase.com) создай проект, регион Frankfurt. Пароль базы сохрани в менеджере паролей.
 2. Настрой почту, см. [Письма](#письма).
@@ -99,7 +99,7 @@ CHECK_EMAIL=1 EMAIL=твоя_почта URL=https://PROJECT_REF.supabase.co KEY=
    ```
 6. Загрузи их к себе:
    ```bash
-   for d in photos/*/; do n=$(basename "$d"); supabase storage cp -r "photos/$n" "ss:///catalog/$n" --remote --experimental --yes; done
+   for d in photos/*/; do supabase storage cp -r "${d%/}" ss:///catalog/ --remote --experimental --yes; done
    ```
    ```bash
    supabase storage cp maps/dev/rome-v1.pmtiles ss:///maps/rome-v1.pmtiles --content-type application/octet-stream --remote --experimental
@@ -182,7 +182,19 @@ wc -c rome-v2.pmtiles && shasum -a 256 rome-v2.pmtiles
 
 Для финального показа есть отдельный чистый сервер: `https://xqfiisjsawftrzyimpql.supabase.co`, ключ `sb_publishable_9eS6183D4xldCnuD5UURWA_hflZ0y77`. На нём полная карта и закрыто описание схемы GraphQL. Для разработки бери общий сервер из [README](../README.md).
 
-Выкладывается он теми же командами, только с его адресом: `--remote=PROJECT_REF`. После каждого `seed.sql` нужен ещё один файл, он вписывает полную карту и закрывает схему:
+Выкладывается он теми же командами, только с его адресом: `--remote=PROJECT_REF`. Отличий два.
+
+Карта другая, полная. Скачать её можно с самого сервера для показа:
+
+```bash
+curl --create-dirs -o maps/demo/rome-v1.pmtiles https://xqfiisjsawftrzyimpql.supabase.co/storage/v1/object/public/maps/rome-v1.pmtiles
+```
+
+```bash
+supabase storage cp maps/demo/rome-v1.pmtiles ss:///maps/rome-v1.pmtiles --content-type application/octet-stream --remote=PROJECT_REF --experimental
+```
+
+После каждого `seed.sql` нужен ещё один файл, он вписывает размер и сумму полной карты и закрывает схему:
 
 ```bash
 supabase db query --remote=PROJECT_REF -f supabase/demo.sql

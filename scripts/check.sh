@@ -8,8 +8,12 @@ EMAIL=${EMAIL:-tripmate-check-$(date +%s)-$RANDOM@gmail.com}
 PASSWORD=${PASSWORD:-check-$(openssl rand -hex 8)}
 ROME=00000000-0000-4000-8000-000000000001
 TMP=$(mktemp -d)
-trap 'rm -rf "$TMP"' EXIT
 TOKEN=""
+cleanup() {
+  [ -z "$TOKEN" ] || curl -s -o /dev/null -X POST "$URL/functions/v1/delete-account" -H "apikey: $KEY" -H "Authorization: Bearer $TOKEN" || true
+  rm -rf "$TMP"
+}
+trap cleanup EXIT
 
 ok() { printf '✓ %s\n' "$1"; }
 fail() { printf '✗ %s\n' "$1"; [ -s "$TMP/body" ] && head -c 600 "$TMP/body"; echo; exit 1; }
