@@ -39,7 +39,8 @@ jobs:
           - { url: SUPABASE_URL, key: SUPABASE_PUBLISHABLE_KEY }
           - { url: DEMO_SUPABASE_URL, key: DEMO_SUPABASE_PUBLISHABLE_KEY }
     steps:
-      - run: curl --fail "$URL/rest/v1/cities?select=id&limit=1" -H "apikey: $KEY"
+      - run: |
+          curl --fail "$URL/rest/v1/cities?select=id&limit=1" -H "apikey: $KEY"
         env:
           URL: ${{ vars[matrix.url] }}
           KEY: ${{ vars[matrix.key] }}
