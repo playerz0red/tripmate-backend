@@ -1,0 +1,749 @@
+"""A high precision floating point value represented as a string"""
+scalar BigFloat
+
+"""An arbitrary size integer represented as a string"""
+scalar BigInt
+
+"""
+An opaque string using for tracking a position in results during pagination
+"""
+scalar Cursor
+
+"""A date without time information"""
+scalar Date
+
+"""A date and time"""
+scalar Datetime
+
+"""A Javascript Object Notation value serialized as a string"""
+scalar JSON
+
+"""Any type not handled by the type system"""
+scalar Opaque
+
+"""A time without date information"""
+scalar Time
+
+"""A universally unique identifier"""
+scalar UUID
+
+type City implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  nameRu: String!
+  nameEn: String!
+  countryCode: String!
+  latitude: Float!
+  longitude: Float!
+  timeZone: String!
+  mapPath: String
+  mapSizeBytes: BigInt
+  mapSha256: String
+  mapVersion: Int
+  updatedAt: Datetime!
+  placeCollection(
+    """Query the first `n` records in the collection"""
+    first: Int,
+    """Query the last `n` records in the collection"""
+    last: Int,
+    """Query values in the collection before the provided cursor"""
+    before: Cursor,
+    """Query values in the collection after the provided cursor"""
+    after: Cursor,
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int,
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PlaceFilter,
+    """Sort order to apply to the collection"""
+    orderBy: [PlaceOrderBy!],
+  ): PlaceConnection
+}
+
+type CityConnection {
+  edges: [CityEdge!]!
+  pageInfo: PageInfo!
+}
+
+type CityEdge {
+  cursor: String!
+  node: City!
+}
+
+type PageInfo {
+  endCursor: String
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+}
+
+type Place implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  cityId: UUID!
+  category: String!
+  kindRu: String!
+  kindEn: String!
+  nameRu: String!
+  nameEn: String!
+  descriptionRu: String!
+  descriptionEn: String!
+  address: String!
+  latitude: Float!
+  longitude: Float!
+  rating: BigFloat!
+  reviewsCount: Int!
+  ticketPrice: BigFloat
+  ticketCurrency: String
+  visitMinMinutes: Int!
+  visitMaxMinutes: Int!
+  isPublished: Boolean!
+  updatedAt: Datetime!
+  city: City
+  photos(
+    """Query the first `n` records in the collection"""
+    first: Int,
+    """Query the last `n` records in the collection"""
+    last: Int,
+    """Query values in the collection before the provided cursor"""
+    before: Cursor,
+    """Query values in the collection after the provided cursor"""
+    after: Cursor,
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int,
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PlacePhotoFilter,
+    """Sort order to apply to the collection"""
+    orderBy: [PlacePhotoOrderBy!],
+  ): PlacePhotoConnection
+  hours(
+    """Query the first `n` records in the collection"""
+    first: Int,
+    """Query the last `n` records in the collection"""
+    last: Int,
+    """Query values in the collection before the provided cursor"""
+    before: Cursor,
+    """Query values in the collection after the provided cursor"""
+    after: Cursor,
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int,
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PlaceHoursFilter,
+    """Sort order to apply to the collection"""
+    orderBy: [PlaceHoursOrderBy!],
+  ): PlaceHoursConnection
+}
+
+type PlaceConnection {
+  edges: [PlaceEdge!]!
+  pageInfo: PageInfo!
+}
+
+type PlaceEdge {
+  cursor: String!
+  node: Place!
+}
+
+type PlaceHours implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  placeId: UUID!
+  weekday: Int!
+  opensAt: Time!
+  closesAt: Time!
+  place: Place
+}
+
+type PlaceHoursConnection {
+  edges: [PlaceHoursEdge!]!
+  pageInfo: PageInfo!
+}
+
+type PlaceHoursEdge {
+  cursor: String!
+  node: PlaceHours!
+}
+
+type PlacePhoto implements Node {
+  """Globally Unique Record Identifier"""
+  nodeId: ID!
+  id: UUID!
+  placeId: UUID!
+  position: Int!
+  fullPath: String!
+  thumbPath: String!
+  width: Int!
+  height: Int!
+  author: String!
+  license: String!
+  sourceUrl: String!
+  place: Place
+}
+
+type PlacePhotoConnection {
+  edges: [PlacePhotoEdge!]!
+  pageInfo: PageInfo!
+}
+
+type PlacePhotoEdge {
+  cursor: String!
+  node: PlacePhoto!
+}
+
+"""The root type for querying data"""
+type Query {
+  """Retrieve a record of type `City` by its primary key"""
+  cityByPk(
+    """The record's `id` value"""
+    id: UUID!,
+  ): City
+  """A pagable collection of type `City`"""
+  cityCollection(
+    """Query the first `n` records in the collection"""
+    first: Int,
+    """Query the last `n` records in the collection"""
+    last: Int,
+    """Query values in the collection before the provided cursor"""
+    before: Cursor,
+    """Query values in the collection after the provided cursor"""
+    after: Cursor,
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int,
+    """Filters to apply to the results set when querying from the collection"""
+    filter: CityFilter,
+    """Sort order to apply to the collection"""
+    orderBy: [CityOrderBy!],
+  ): CityConnection!
+  """Retrieve a record by its `ID`"""
+  node(
+    """The record's `ID`"""
+    nodeId: ID!,
+  ): Node
+  """Retrieve a record of type `Place` by its primary key"""
+  placeByPk(
+    """The record's `id` value"""
+    id: UUID!,
+  ): Place
+  """A pagable collection of type `Place`"""
+  placeCollection(
+    """Query the first `n` records in the collection"""
+    first: Int,
+    """Query the last `n` records in the collection"""
+    last: Int,
+    """Query values in the collection before the provided cursor"""
+    before: Cursor,
+    """Query values in the collection after the provided cursor"""
+    after: Cursor,
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int,
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PlaceFilter,
+    """Sort order to apply to the collection"""
+    orderBy: [PlaceOrderBy!],
+  ): PlaceConnection!
+  """Retrieve a record of type `PlaceHours` by its primary key"""
+  placeHoursByPk(
+    """The record's `id` value"""
+    id: UUID!,
+  ): PlaceHours
+  """A pagable collection of type `PlaceHours`"""
+  placeHoursCollection(
+    """Query the first `n` records in the collection"""
+    first: Int,
+    """Query the last `n` records in the collection"""
+    last: Int,
+    """Query values in the collection before the provided cursor"""
+    before: Cursor,
+    """Query values in the collection after the provided cursor"""
+    after: Cursor,
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int,
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PlaceHoursFilter,
+    """Sort order to apply to the collection"""
+    orderBy: [PlaceHoursOrderBy!],
+  ): PlaceHoursConnection!
+  """Retrieve a record of type `PlacePhoto` by its primary key"""
+  placePhotoByPk(
+    """The record's `id` value"""
+    id: UUID!,
+  ): PlacePhoto
+  """A pagable collection of type `PlacePhoto`"""
+  placePhotoCollection(
+    """Query the first `n` records in the collection"""
+    first: Int,
+    """Query the last `n` records in the collection"""
+    last: Int,
+    """Query values in the collection before the provided cursor"""
+    before: Cursor,
+    """Query values in the collection after the provided cursor"""
+    after: Cursor,
+    """
+    Skip n values from the after cursor. Alternative to cursor pagination. Backward pagination not supported.
+    """
+    offset: Int,
+    """Filters to apply to the results set when querying from the collection"""
+    filter: PlacePhotoFilter,
+    """Sort order to apply to the collection"""
+    orderBy: [PlacePhotoOrderBy!],
+  ): PlacePhotoConnection!
+}
+
+interface Node {
+  """Retrieves a record by `ID`"""
+  nodeId: ID!
+}
+
+enum FilterIs {
+  NULL
+  NOT_NULL
+}
+
+"""Defines a per-field sorting order"""
+enum OrderByDirection {
+  """Ascending order, nulls first"""
+  AscNullsFirst
+  """Ascending order, nulls last"""
+  AscNullsLast
+  """Descending order, nulls first"""
+  DescNullsFirst
+  """Descending order, nulls last"""
+  DescNullsLast
+}
+
+"""
+Boolean expression comparing fields on type "BigFloat"
+"""
+input BigFloatFilter {
+  eq: BigFloat
+  gt: BigFloat
+  gte: BigFloat
+  in: [BigFloat!]
+  is: FilterIs
+  lt: BigFloat
+  lte: BigFloat
+  neq: BigFloat
+}
+
+"""
+Boolean expression comparing fields on type "BigFloatList"
+"""
+input BigFloatListFilter {
+  containedBy: [BigFloat!]
+  contains: [BigFloat!]
+  eq: [BigFloat!]
+  is: FilterIs
+  overlaps: [BigFloat!]
+}
+
+"""
+Boolean expression comparing fields on type "BigInt"
+"""
+input BigIntFilter {
+  eq: BigInt
+  gt: BigInt
+  gte: BigInt
+  in: [BigInt!]
+  is: FilterIs
+  lt: BigInt
+  lte: BigInt
+  neq: BigInt
+}
+
+"""
+Boolean expression comparing fields on type "BigIntList"
+"""
+input BigIntListFilter {
+  containedBy: [BigInt!]
+  contains: [BigInt!]
+  eq: [BigInt!]
+  is: FilterIs
+  overlaps: [BigInt!]
+}
+
+"""
+Boolean expression comparing fields on type "Boolean"
+"""
+input BooleanFilter {
+  eq: Boolean
+  is: FilterIs
+}
+
+"""
+Boolean expression comparing fields on type "BooleanList"
+"""
+input BooleanListFilter {
+  containedBy: [Boolean!]
+  contains: [Boolean!]
+  eq: [Boolean!]
+  is: FilterIs
+  overlaps: [Boolean!]
+}
+
+input CityFilter {
+  id: UUIDFilter
+  nameRu: StringFilter
+  nameEn: StringFilter
+  countryCode: StringFilter
+  latitude: FloatFilter
+  longitude: FloatFilter
+  timeZone: StringFilter
+  mapPath: StringFilter
+  mapSizeBytes: BigIntFilter
+  mapSha256: StringFilter
+  mapVersion: IntFilter
+  updatedAt: DatetimeFilter
+  nodeId: IDFilter
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [CityFilter!]
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [CityFilter!]
+  """Negates a filter"""
+  not: CityFilter
+}
+
+input CityOrderBy {
+  id: OrderByDirection
+  nameRu: OrderByDirection
+  nameEn: OrderByDirection
+  countryCode: OrderByDirection
+  latitude: OrderByDirection
+  longitude: OrderByDirection
+  timeZone: OrderByDirection
+  mapPath: OrderByDirection
+  mapSizeBytes: OrderByDirection
+  mapSha256: OrderByDirection
+  mapVersion: OrderByDirection
+  updatedAt: OrderByDirection
+}
+
+"""
+Boolean expression comparing fields on type "Date"
+"""
+input DateFilter {
+  eq: Date
+  gt: Date
+  gte: Date
+  in: [Date!]
+  is: FilterIs
+  lt: Date
+  lte: Date
+  neq: Date
+}
+
+"""
+Boolean expression comparing fields on type "DateList"
+"""
+input DateListFilter {
+  containedBy: [Date!]
+  contains: [Date!]
+  eq: [Date!]
+  is: FilterIs
+  overlaps: [Date!]
+}
+
+"""
+Boolean expression comparing fields on type "Datetime"
+"""
+input DatetimeFilter {
+  eq: Datetime
+  gt: Datetime
+  gte: Datetime
+  in: [Datetime!]
+  is: FilterIs
+  lt: Datetime
+  lte: Datetime
+  neq: Datetime
+}
+
+"""
+Boolean expression comparing fields on type "DatetimeList"
+"""
+input DatetimeListFilter {
+  containedBy: [Datetime!]
+  contains: [Datetime!]
+  eq: [Datetime!]
+  is: FilterIs
+  overlaps: [Datetime!]
+}
+
+"""
+Boolean expression comparing fields on type "Float"
+"""
+input FloatFilter {
+  eq: Float
+  gt: Float
+  gte: Float
+  in: [Float!]
+  is: FilterIs
+  lt: Float
+  lte: Float
+  neq: Float
+}
+
+"""
+Boolean expression comparing fields on type "FloatList"
+"""
+input FloatListFilter {
+  containedBy: [Float!]
+  contains: [Float!]
+  eq: [Float!]
+  is: FilterIs
+  overlaps: [Float!]
+}
+
+"""
+Boolean expression comparing fields on type "ID"
+"""
+input IDFilter {
+  eq: ID
+}
+
+"""
+Boolean expression comparing fields on type "Int"
+"""
+input IntFilter {
+  eq: Int
+  gt: Int
+  gte: Int
+  in: [Int!]
+  is: FilterIs
+  lt: Int
+  lte: Int
+  neq: Int
+}
+
+"""
+Boolean expression comparing fields on type "IntList"
+"""
+input IntListFilter {
+  containedBy: [Int!]
+  contains: [Int!]
+  eq: [Int!]
+  is: FilterIs
+  overlaps: [Int!]
+}
+
+"""
+Boolean expression comparing fields on type "Opaque"
+"""
+input OpaqueFilter {
+  eq: Opaque
+  is: FilterIs
+}
+
+input PlaceFilter {
+  id: UUIDFilter
+  cityId: UUIDFilter
+  category: StringFilter
+  kindRu: StringFilter
+  kindEn: StringFilter
+  nameRu: StringFilter
+  nameEn: StringFilter
+  descriptionRu: StringFilter
+  descriptionEn: StringFilter
+  address: StringFilter
+  latitude: FloatFilter
+  longitude: FloatFilter
+  rating: BigFloatFilter
+  reviewsCount: IntFilter
+  ticketPrice: BigFloatFilter
+  ticketCurrency: StringFilter
+  visitMinMinutes: IntFilter
+  visitMaxMinutes: IntFilter
+  isPublished: BooleanFilter
+  updatedAt: DatetimeFilter
+  nodeId: IDFilter
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [PlaceFilter!]
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [PlaceFilter!]
+  """Negates a filter"""
+  not: PlaceFilter
+}
+
+input PlaceHoursFilter {
+  id: UUIDFilter
+  placeId: UUIDFilter
+  weekday: IntFilter
+  opensAt: TimeFilter
+  closesAt: TimeFilter
+  nodeId: IDFilter
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [PlaceHoursFilter!]
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [PlaceHoursFilter!]
+  """Negates a filter"""
+  not: PlaceHoursFilter
+}
+
+input PlaceHoursOrderBy {
+  id: OrderByDirection
+  placeId: OrderByDirection
+  weekday: OrderByDirection
+  opensAt: OrderByDirection
+  closesAt: OrderByDirection
+}
+
+input PlaceOrderBy {
+  id: OrderByDirection
+  cityId: OrderByDirection
+  category: OrderByDirection
+  kindRu: OrderByDirection
+  kindEn: OrderByDirection
+  nameRu: OrderByDirection
+  nameEn: OrderByDirection
+  descriptionRu: OrderByDirection
+  descriptionEn: OrderByDirection
+  address: OrderByDirection
+  latitude: OrderByDirection
+  longitude: OrderByDirection
+  rating: OrderByDirection
+  reviewsCount: OrderByDirection
+  ticketPrice: OrderByDirection
+  ticketCurrency: OrderByDirection
+  visitMinMinutes: OrderByDirection
+  visitMaxMinutes: OrderByDirection
+  isPublished: OrderByDirection
+  updatedAt: OrderByDirection
+}
+
+input PlacePhotoFilter {
+  id: UUIDFilter
+  placeId: UUIDFilter
+  position: IntFilter
+  fullPath: StringFilter
+  thumbPath: StringFilter
+  width: IntFilter
+  height: IntFilter
+  author: StringFilter
+  license: StringFilter
+  sourceUrl: StringFilter
+  nodeId: IDFilter
+  """
+  Returns true only if all its inner filters are true, otherwise returns false
+  """
+  and: [PlacePhotoFilter!]
+  """
+  Returns true if at least one of its inner filters is true, otherwise returns false
+  """
+  or: [PlacePhotoFilter!]
+  """Negates a filter"""
+  not: PlacePhotoFilter
+}
+
+input PlacePhotoOrderBy {
+  id: OrderByDirection
+  placeId: OrderByDirection
+  position: OrderByDirection
+  fullPath: OrderByDirection
+  thumbPath: OrderByDirection
+  width: OrderByDirection
+  height: OrderByDirection
+  author: OrderByDirection
+  license: OrderByDirection
+  sourceUrl: OrderByDirection
+}
+
+"""
+Boolean expression comparing fields on type "String"
+"""
+input StringFilter {
+  eq: String
+  gt: String
+  gte: String
+  ilike: String
+  in: [String!]
+  iregex: String
+  is: FilterIs
+  like: String
+  lt: String
+  lte: String
+  neq: String
+  regex: String
+  startsWith: String
+}
+
+"""
+Boolean expression comparing fields on type "StringList"
+"""
+input StringListFilter {
+  containedBy: [String!]
+  contains: [String!]
+  eq: [String!]
+  is: FilterIs
+  overlaps: [String!]
+}
+
+"""
+Boolean expression comparing fields on type "Time"
+"""
+input TimeFilter {
+  eq: Time
+  gt: Time
+  gte: Time
+  in: [Time!]
+  is: FilterIs
+  lt: Time
+  lte: Time
+  neq: Time
+}
+
+"""
+Boolean expression comparing fields on type "TimeList"
+"""
+input TimeListFilter {
+  containedBy: [Time!]
+  contains: [Time!]
+  eq: [Time!]
+  is: FilterIs
+  overlaps: [Time!]
+}
+
+"""
+Boolean expression comparing fields on type "UUID"
+"""
+input UUIDFilter {
+  eq: UUID
+  in: [UUID!]
+  is: FilterIs
+  neq: UUID
+}
+
+"""
+Boolean expression comparing fields on type "UUIDList"
+"""
+input UUIDListFilter {
+  containedBy: [UUID!]
+  contains: [UUID!]
+  eq: [UUID!]
+  is: FilterIs
+  overlaps: [UUID!]
+}
+
