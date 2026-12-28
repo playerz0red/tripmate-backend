@@ -1,0 +1,4 @@
+.env
+photos/
+*.pmtiles
+.DS_Store
