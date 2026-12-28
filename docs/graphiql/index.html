@@ -31,7 +31,18 @@
     const json = (value) => JSON.stringify(value, null, 2);
 
     const defaultTabs = [
-      { query: `# 1. Поиск по названию
+      { query: `# 1. Фильтры: еда с рейтингом от 4.5
+query FoodPlaces {
+  placeCollection(
+    first: 10
+    filter: { category: { eq: "food" }, rating: { gte: "4.5" } }
+    orderBy: [{ rating: DescNullsLast }, { id: AscNullsLast }]
+  ) {
+    edges { node { id nameRu kindRu rating } }
+    pageInfo { hasNextPage endCursor }
+  }
+}` },
+      { query: `# 2. Поиск по названию
 query SearchPlaces($text: String!, $after: Cursor) {
   placeCollection(
     first: 10
@@ -50,7 +61,7 @@ query SearchPlaces($text: String!, $after: Cursor) {
     pageInfo { hasNextPage endCursor }
   }
 }`, variables: json({ text: "%пьяцца%" }) },
-      { query: `# 2. Карточка места: фото и часы работы
+      { query: `# 3. Карточка места: фото и часы работы
 query PlaceDetails($id: UUID!) {
   placeCollection(filter: { id: { eq: $id } }) {
     edges {
@@ -68,17 +79,6 @@ query PlaceDetails($id: UUID!) {
     }
   }
 }`, variables: json({ id: "00000000-0000-4000-8000-000000000102" }) },
-      { query: `# 3. Фильтры: еда с рейтингом от 4.5
-query FoodPlaces {
-  placeCollection(
-    first: 10
-    filter: { category: { eq: "food" }, rating: { gte: "4.5" } }
-    orderBy: [{ rating: DescNullsLast }, { id: AscNullsLast }]
-  ) {
-    edges { node { id nameRu kindRu rating } }
-    pageInfo { hasNextPage endCursor }
-  }
-}` },
       { query: `# 4. Город и офлайн-карта
 query Cities {
   cityCollection {
