@@ -1,0 +1,45 @@
+name: Supabase
+
+on:
+  pull_request:
+    paths: ['supabase/**', 'scripts/**', '.github/workflows/supabase.yml']
+  schedule:
+    - cron: '0 6 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      SMTP_USER: ci
+      SMTP_PASS: ci
+      SMTP_SENDER: ci@example.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v3
+        with:
+          version: ^3
+      - run: supabase start
+      - run: supabase test db
+      - run: |
+          export KEY=$(supabase status -o json | jq -r .PUBLISHABLE_KEY)
+          ./scripts/check.sh
+        env:
+          URL: http://127.0.0.1:54321
+          SKIP_FILES: 1
+
+  keep-awake:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { url: SUPABASE_URL, key: SUPABASE_PUBLISHABLE_KEY }
+          - { url: DEMO_SUPABASE_URL, key: DEMO_SUPABASE_PUBLISHABLE_KEY }
+    steps:
+      - run: curl --fail "$URL/rest/v1/cities?select=id&limit=1" -H "apikey: $KEY"
+        env:
+          URL: ${{ vars[matrix.url] }}
+          KEY: ${{ vars[matrix.key] }}
