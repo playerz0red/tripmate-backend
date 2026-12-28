@@ -10,6 +10,7 @@
 - [Изменить таблицы](#изменить-таблицы), [каталог](#изменить-каталог), [карту](#изменить-карту)
 - [Сервер для показа](#сервер-для-показа)
 - [GitHub Actions](#github-actions)
+- [Swagger и GraphiQL](#swagger-и-graphiql)
 - [Если что-то не работает](#если-что-то-не-работает)
 - [Где что лежит](#где-что-лежит)
 
@@ -134,7 +135,7 @@ supabase migration new название
 
 Проверь его у себя: `supabase db reset` и `supabase test db`. Потом выложи: `supabase db push --remote`.
 
-Если поменялся каталог, обнови схему для Apollo:
+Если поменялись поля, поправь `docs/openapi.yaml`, он нужен для Swagger. Если поменялся каталог, обнови ещё и схему для Apollo:
 
 ```bash
 npx -p @apollo/rover rover graph introspect "$URL/graphql/v1" --header "apikey:$KEY" > schema.graphqls
@@ -211,6 +212,12 @@ supabase db query --remote=PROJECT_REF -f supabase/demo.sql
 
 Если в репозитории 60 дней нет изменений, GitHub выключает запуск по расписанию. Включить снова — вкладка **Actions → Supabase → Enable workflow**.
 
+## Swagger и GraphiQL
+
+Это две обычные страницы из папки `docs`, их показывает GitHub Pages. После каждого изменения в `main` они обновляются сами, обычно за минуту. Запросы с них идут на общий сервер.
+
+Чтобы страницы работали с твоим сервером, поменяй адрес и ключ в `docs/openapi.yaml`, `docs/index.html` и `docs/graphiql/index.html`.
+
 ## Если что-то не работает
 
 - **Сервер не отвечает, в панели Supabase написано Paused** — он уснул. Нажми **Restore project** и подожди пару минут.
@@ -233,4 +240,7 @@ supabase/tests        тесты базы
 supabase/config.jsonc настройки входа и писем
 scripts               проверка сервера, загрузка фото и карты
 schema.graphqls       схема GraphQL для Apollo
+docs/openapi.yaml     описание REST для Swagger
+docs/index.html       страница Swagger
+docs/graphiql         страница GraphiQL
 ```

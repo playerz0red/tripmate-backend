@@ -5,6 +5,7 @@
 | Что | Где |
 | --- | --- |
 | Запросы | `POST https://sfxxrujcbjibgiotypjr.supabase.co/graphql/v1` |
+| GraphiQL — попробовать в браузере | https://playerz0red.github.io/tripmate-backend/graphiql/ |
 | Схема | файл [schema.graphqls](../schema.graphqls) в этом репозитории |
 
 Заголовок нужен один — `apikey` с публичным ключом. Токен для каталога не нужен.
@@ -18,7 +19,7 @@ curl "$URL/graphql/v1" -H "apikey: $KEY" -H "Content-Type: application/json" \
   -d '{"query":"{ placeCollection(first: 3) { edges { node { nameRu rating } } } }"}'
 ```
 
-Ещё удобно открыть [Altair](https://altairgraphql.dev) или Postman: укажи адрес, добавь заголовок `apikey`, и появятся подсказки по полям.
+Удобнее открыть [GraphiQL](https://playerz0red.github.io/tripmate-backend/graphiql/): запросы из этой страницы там уже написаны, осталось нажать ▶. По полям есть подсказки, а слева открывается описание схемы.
 
 ## Поиск
 

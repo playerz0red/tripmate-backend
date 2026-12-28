@@ -8,6 +8,8 @@
 | --- | --- |
 | Адрес для приложения | `https://sfxxrujcbjibgiotypjr.supabase.co` |
 | Публичный ключ | `sb_publishable_Q8p-4jNL0qTkYGAxzjFB8A_1uLctV52` |
+| Swagger — попробовать REST | https://playerz0red.github.io/tripmate-backend/ |
+| GraphiQL — попробовать GraphQL | https://playerz0red.github.io/tripmate-backend/graphiql/ |
 
 Ключ отправляй в заголовке `apikey` с каждым запросом. Он публичный, его можно хранить в коде приложения.
 
@@ -19,6 +21,10 @@
 - [docs/SERVER.md](docs/SERVER.md) — как запустить сервер у себя и выложить
 
 ## С чего начать
+
+Быстрее всего открыть [Swagger](https://playerz0red.github.io/tripmate-backend/) и нажать **Execute** у запроса «Регистрация»: создастся пробный аккаунт, а токен сам подставится в остальные запросы.
+
+То же самое из терминала:
 
 1. Открой терминал и задай адрес и ключ:
    ```bash

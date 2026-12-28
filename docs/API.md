@@ -1,6 +1,6 @@
 # API: вход, каталог, файлы, карта
 
-Адрес: `https://sfxxrujcbjibgiotypjr.supabase.co`
+Адрес: `https://sfxxrujcbjibgiotypjr.supabase.co`. Попробовать запросы в браузере — [Swagger](https://playerz0red.github.io/tripmate-backend/).
 
 - [Общие правила](#общие-правила)
 - [Вход и аккаунт](#вход-и-аккаунт), [сброс пароля](#сброс-пароля)
